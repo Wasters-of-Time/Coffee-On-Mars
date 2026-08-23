@@ -1,0 +1,56 @@
+extends CharacterBody3D
+
+# Movement related speeds
+@export var SPEED = 5.0
+@export var GRAVITY = 9.8
+
+# Mouse sensitivity
+@export var TILT_SENSITIVITY = 0.002
+
+# Head bob 
+@export var BOB_FREQUENCY = 2.4 # How fast the bobbing cycle repeats
+@export var BOB_AMPLITUDE = 0.06 # How far up and down the camera bounces
+@onready var camera = $Neck/Camera3D # Referance to the camera
+var t_bob = 0.0  # Timer to track where we are in the walking cycle
+var default_cam_y = 0.0 # to store the camera's starting height
+
+
+@onready var neck = $Neck # referance to the neck node
+
+# Mouse Capture
+func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	#Head bob
+	default_cam_y = camera.position.y
+
+#Camera movement
+func _unhandled_input(event):
+	if event is InputEventMouseMotion:
+		rotate_y(-event.relative.x * TILT_SENSITIVITY)
+		neck.rotate_x(-event.relative.y * TILT_SENSITIVITY)
+		neck.rotation.x = clamp(neck.rotation.x, deg_to_rad(-80), deg_to_rad(80))
+
+#Movement
+func _physics_process(delta):
+	if not is_on_floor():
+		velocity.y -= GRAVITY * delta # Pulls you to the ground if you're not on it
+		
+	var input_dir = Input.get_vector("Left", "Right", "Forward", "Backward")
+	var direction = Vector3(input_dir.x, 0, input_dir.y)
+	direction = (transform.basis * direction).normalized()
+	if direction != Vector3.ZERO:
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+	else:
+		velocity.x = 0
+		velocity.z = 0
+	
+	#HeadBob
+	var new_y = default_cam_y # y of the cam
+	if is_on_floor() and direction != Vector3.ZERO:
+		t_bob += delta * velocity.length()
+		new_y = default_cam_y + sin(t_bob * BOB_FREQUENCY) * BOB_AMPLITUDE
+	else:
+		t_bob = 0.0
+	camera.position.y = new_y
+	move_and_slide()

@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://d16f4n6w5jvo5"]
+
+[ext_resource type="Script" uid="uid://xc3jx80k2x51" path="res://player.gd" id="1_ig7tw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+tonemap_mode = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_h2yge"]
+albedo_color = Color(1, 0.101960786, 0.09019608, 1)
+
+[node name="Main" type="Node3D" unique_id=1705025946]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1199988919]
+environment = SubResource("Environment_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1790372495]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1136962232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.336165, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="Feet(TMP)" type="CSGBox3D" parent="Player" unique_id=1476497823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.036978, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1911527439]
+shape = SubResource("CapsuleShape3D_0xm2m")
+
+[node name="Neck" type="Node3D" parent="Player" unique_id=1924138858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6481824, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Neck" unique_id=1468153556]
+
+[node name="Room" type="CSGBox3D" parent="." unique_id=789703822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03332901, -0.023752213, 0.030166626)
+use_collision = true
+size = Vector3(20, 0.3, 20)
+
+[node name="Wall" type="CSGBox3D" parent="Room" unique_id=2128396587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.151991, -9.757627)
+use_collision = true
+size = Vector3(20, 10, 0.5)
+
+[node name="Wall2" type="CSGBox3D" parent="Room" unique_id=44309543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.151991, 9.705277)
+use_collision = true
+size = Vector3(20, 10, 0.5)
+
+[node name="Wall3" type="CSGBox3D" parent="Room" unique_id=279800782]
+transform = Transform3D(-0.0013962225, 0, -0.99999905, 0, 1, 0, 0.99999905, 0, -0.0013962225, 10.232101, 5.151991, -0.15083408)
+use_collision = true
+size = Vector3(20, 10, 0.5)
+material = SubResource("ORMMaterial3D_h2yge")
+
+[node name="Wall4" type="CSGBox3D" parent="Room" unique_id=520652722]
+transform = Transform3D(-0.0013962225, 0, -0.99999905, 0, 1, 0, 0.99999905, 0, -0.0013962225, -9.836449, 5.151991, -0.15083408)
+use_collision = true
+size = Vector3(20, 10, 0.5)
