@@ -6,7 +6,8 @@ var isHovered: bool = false
 @export var IsHovered: bool:
 	get: return isHovered
 
-func _init(initBase : ItemBase) -> void:
+func _init(initBaseID : String) -> void:
+	var initBase : ItemBase = ItemHandler.itemDictionary[initBaseID]
 	Base = initBase
 	var MeshNode = MeshInstance3D.new()
 	MeshNode.mesh = Base.ItemMesh

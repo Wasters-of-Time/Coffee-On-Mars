@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemBase" format=3 uid="uid://c26sds8srk5r1"]
+
+[ext_resource type="Script" uid="uid://4sq4xrwcv4av" path="res://Scripts/Items/Base/ItemBase.gd" id="1_1qomd"]
+[ext_resource type="Texture2D" uid="uid://qy314ntraxr" path="res://icon.svg" id="1_kkb8q"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_frvl4"]
+
+[resource]
+script = ExtResource("1_1qomd")
+ItemMesh = SubResource("SphereMesh_frvl4")
+ItemIcon = ExtResource("1_kkb8q")
+ItemName = "Example Item"
+ItemID = "example_item"
+metadata/_custom_type_script = "uid://4sq4xrwcv4av"

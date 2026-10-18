@@ -32,7 +32,7 @@ func _unhandled_input(event):
 	if event is InputEventKey:
 		if event.keycode == KEY_E && event.pressed:
 			var itemPos = camera.global_basis.z
-			ItemHandler.spawnItemObject(ExampleItem.new(), position - (itemPos * 2))
+			ItemHandler.spawnItemObject("example_item", position - (itemPos * 2))
 
 #Movement
 func _physics_process(delta):

@@ -1,5 +1,5 @@
 extends Node
 
 enum ItemProperties {
-	Energy
+	Energy,
 }

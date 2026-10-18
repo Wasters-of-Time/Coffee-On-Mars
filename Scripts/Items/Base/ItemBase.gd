@@ -1,6 +1,7 @@
-@abstract
 class_name ItemBase extends Resource
 
-var ItemMesh: Mesh
-var ItemName: String
-var ItemPropertiesDictionary: Dictionary[Enums.ItemProperties,int]
+@export var ItemMesh: Mesh
+@export var ItemIcon: Texture2D
+@export var ItemName: String
+@export var ItemID: String
+@export var ItemPropertiesDictionary: Dictionary[Enums.ItemProperties, int]
