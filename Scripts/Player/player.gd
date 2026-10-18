@@ -29,10 +29,12 @@ func _unhandled_input(event):
 		rotate_y(-event.relative.x * TILT_SENSITIVITY)
 		neck.rotate_x(-event.relative.y * TILT_SENSITIVITY)
 		neck.rotation.x = clamp(neck.rotation.x, deg_to_rad(-80), deg_to_rad(80))
-	if event is InputEventKey:
-		if event.keycode == KEY_E && event.pressed:
-			var itemPos = camera.global_basis.z
-			ItemHandler.spawnItemObject("example_item", position - (itemPos * 2))
+	
+	# Dev Debug, Spawns "example_item" when E pressed.
+	# if event is InputEventKey:
+	# 	if event.keycode == KEY_E && event.pressed:
+	# 		var itemPos = camera.global_basis.z
+	# 		ItemHandler.spawnItemObject("example_item", position - (itemPos * 2))
 
 #Movement
 func _physics_process(delta):
