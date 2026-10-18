@@ -10,7 +10,7 @@ extends CharacterBody3D
 # Head bob 
 @export var BOB_FREQUENCY = 2.4 # How fast the bobbing cycle repeats
 @export var BOB_AMPLITUDE = 0.06 # How far up and down the camera bounces
-@onready var camera = $Neck/Camera3D # Referance to the camera
+@onready var camera: Camera3D = $Neck/Camera3D # Referance to the camera
 var t_bob = 0.0  # Timer to track where we are in the walking cycle
 var default_cam_y = 0.0 # to store the camera's starting height
 
@@ -29,6 +29,12 @@ func _unhandled_input(event):
 		rotate_y(-event.relative.x * TILT_SENSITIVITY)
 		neck.rotate_x(-event.relative.y * TILT_SENSITIVITY)
 		neck.rotation.x = clamp(neck.rotation.x, deg_to_rad(-80), deg_to_rad(80))
+	
+	# Dev Debug, Spawns "example_item" when E pressed.
+	# if event is InputEventKey:
+	# 	if event.keycode == KEY_E && event.pressed:
+	# 		var itemPos = camera.global_basis.z
+	# 		ItemHandler.spawnItemObject("example_item", position - (itemPos * 2))
 
 #Movement
 func _physics_process(delta):
