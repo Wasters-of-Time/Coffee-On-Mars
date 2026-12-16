@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cohe7p87ahof7"]
+
+[node name="Options" type="Node2D" unique_id=417774810]
+
+[node name="Control" type="Control" parent="." unique_id=220130304]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="Control" unique_id=877452548]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

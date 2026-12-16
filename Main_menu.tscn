@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://m6b1ohhoi4jd"]
+
+[ext_resource type="Script" uid="uid://ddsfunl0nyhs6" path="res://main_menu.gd" id="1_b07fi"]
+
+[node name="Main Menu" type="Node2D" unique_id=1346229501]
+script = ExtResource("1_b07fi")
+
+[node name="Button Manager" type="Control" parent="." unique_id=1622616162]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="New Game" type="TextureButton" parent="Button Manager" unique_id=1160194155]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 52.0
+offset_right = 209.0
+offset_bottom = 112.0
+
+[node name="Continue" type="TextureButton" parent="Button Manager" unique_id=1871504825]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 169.0
+offset_right = 209.0
+offset_bottom = 229.0
+
+[node name="Options" type="TextureButton" parent="Button Manager" unique_id=1649817659]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 282.0
+offset_right = 209.0
+offset_bottom = 342.0
+
+[node name="Quit" type="TextureButton" parent="Button Manager" unique_id=1720885985]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 389.0
+offset_right = 209.0
+offset_bottom = 449.0
+
+[connection signal="pressed" from="Button Manager/New Game" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Button Manager/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Button Manager/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Button Manager/Quit" to="." method="_on_quit_pressed"]
