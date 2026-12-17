@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cbkoymgbsmmo"]
+
+[ext_resource type="Script" uid="uid://xc3jx80k2x51" path="res://Player/player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://cimkbjjq1ltia" path="res://UI/EKEY.png" id="2_4ntmi"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_btcbx"]
+diffuse_texture = ExtResource("2_4ntmi")
+
+[node name="Player" type="CharacterBody3D" unique_id=470545824]
+script = ExtResource("1_4flbx")
+
+[node name="Feet(TMP)" type="CSGBox3D" parent="." unique_id=1187127245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.036978, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1755781314]
+shape = SubResource("CapsuleShape3D_0xm2m")
+
+[node name="Neck" type="Node3D" parent="." unique_id=1181956047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6481824, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Neck" unique_id=1258757392]
+
+[node name="SeeCast" type="RayCast3D" parent="Neck/Camera3D" unique_id=52452745]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -0.016190559, -1.2343566, 0, 3.0020819, -0.006657019, 0, -0.0068888664, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1250237027]
+scale = Vector2(0.1, 0.1)
+transform = Transform2D(0.1, 0, 0, 0.1, 0, 0)
+
+[node name="BoxContainer" type="BoxContainer" parent="CanvasLayer" unique_id=712995733]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 333.99994
+offset_top = 515.9999
+offset_right = 1534.0
+offset_bottom = 1715.9999
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/BoxContainer" unique_id=937152472]
+unique_name_in_owner = true
+layout_mode = 2
+texture = SubResource("CanvasTexture_btcbx")
