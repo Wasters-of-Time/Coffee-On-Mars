@@ -41,6 +41,7 @@ func _physics_process(delta):
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta # Pulls you to the ground if you're not on it
 		
+		
 	var input_dir = Input.get_vector("Left", "Right", "Forward", "Backward")
 	var direction = Vector3(input_dir.x, 0, input_dir.y)
 	direction = (transform.basis * direction).normalized()
@@ -50,6 +51,16 @@ func _physics_process(delta):
 	else:
 		velocity.x = 0
 		velocity.z = 0
+		
+		
+	#Interaction with raycast
+		%TextureRect.hide()
+	if %SeeCast.is_colliding():
+		var target = %SeeCast.get_collider()
+		if target.has_method("interact"):
+			%TextureRect.show()
+			if Input.is_action_just_pressed("Interact"):
+				target.interact()
 	
 	#HeadBob
 	var new_y = default_cam_y # y of the cam
