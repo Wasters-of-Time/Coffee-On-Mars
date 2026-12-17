@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d16f4n6w5jvo5"]
 
 [ext_resource type="PackedScene" uid="uid://fplkphay2atr" path="res://Scenes/player.tscn" id="1_jjgbg"]
-[ext_resource type="Script" uid="uid://c8u4nu3ent7wo" path="res://Scenes/inter_box.gd" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://b0iggt14gtgwu" path="res://Scenes/inter_box.tscn" id="2_bo1nx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -17,9 +17,6 @@ tonemap_mode = 2
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_h2yge"]
 albedo_color = Color(1, 0.101960786, 0.09019608, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
-albedo_color = Color(0, 0.29411766, 1, 1)
 
 [node name="Main" type="Node3D" unique_id=1705025946]
 
@@ -155,8 +152,5 @@ transform = Transform3D(-0.01778394, 0, -5.5917034, 0, 1, 0, 0.089880556, 0, -0.
 [node name="CSGPolygon3D6" type="CSGPolygon3D" parent="Bar gb" unique_id=1981703374]
 transform = Transform3D(1, 0, 0, 0, 1.5520511, 0, 0, 0, 1, 0, 2.5690095, 0)
 
-[node name="InterBox" type="CSGBox3D" parent="." unique_id=784407302]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2070127, 2.3806808, -4.6516232)
-use_collision = true
-material = SubResource("StandardMaterial3D_8gbba")
-script = ExtResource("2_bo1nx")
+[node name="InterBox" parent="." unique_id=1617204577 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2070127, 2.0371997, -4.6516232)

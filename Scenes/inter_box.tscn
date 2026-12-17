@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b0iggt14gtgwu"]
+
+[ext_resource type="Script" uid="uid://c8u4nu3ent7wo" path="res://Scripts/Items/inter_box.gd" id="1_jlmxy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
+albedo_color = Color(0, 0.29411766, 1, 1)
+
+[node name="InterBox" type="CSGBox3D" unique_id=1617204577]
+use_collision = true
+material = SubResource("StandardMaterial3D_8gbba")
+script = ExtResource("1_jlmxy")

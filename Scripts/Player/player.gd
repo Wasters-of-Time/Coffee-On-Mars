@@ -30,7 +30,7 @@ func _unhandled_input(event):
 		neck.rotate_x(-event.relative.y * TILT_SENSITIVITY)
 		neck.rotation.x = clamp(neck.rotation.x, deg_to_rad(-80), deg_to_rad(80))
 	
-	# Dev Debug, Spawns "example_item" when E pressed.
+	# Dev Debug, Spawns "example_item" when E pressed. #Change Letter key to different letter??? -O
 	# if event is InputEventKey:
 	# 	if event.keycode == KEY_E && event.pressed:
 	# 		var itemPos = camera.global_basis.z

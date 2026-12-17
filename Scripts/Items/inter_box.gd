@@ -2,4 +2,4 @@ extends CSGBox3D
 
 
 func interact():
-	pass
+	print("you interacted with me!")
