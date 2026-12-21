@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fplkphay2atr"]
 
 [ext_resource type="Script" uid="uid://xc3jx80k2x51" path="res://Scripts/Player/player.gd" id="1_v0iea"]
-[ext_resource type="Texture2D" uid="uid://dgrrp8rath8dc" path="res://EKEY.png" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://dgrrp8rath8dc" path="res://UI/EKEY.png" id="2_cvnsp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
 

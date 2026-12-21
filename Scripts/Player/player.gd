@@ -1,15 +1,16 @@
 extends CharacterBody3D
 
 # Movement related speeds
-@export var SPEED = 5.0
+@export var WALK_SPEED = 5.0
+@export var SPRINT_SPEED = 8.5
 @export var GRAVITY = 9.8
 
 # Mouse sensitivity
 @export var TILT_SENSITIVITY = 0.002
 
 # Head bob 
-@export var BOB_FREQUENCY = 2.4 # How fast the bobbing cycle repeats
-@export var BOB_AMPLITUDE = 0.06 # How far up and down the camera bounces
+@export var BOB_FREQUENCY = 2.0 # How fast the bobbing cycle repeats
+@export var BOB_AMPLITUDE = 0.04 # How far up and down the camera bounces
 @onready var camera: Camera3D = $Neck/Camera3D # Referance to the camera
 var t_bob = 0.0  # Timer to track where we are in the walking cycle
 var default_cam_y = 0.0 # to store the camera's starting height
@@ -41,13 +42,16 @@ func _physics_process(delta):
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta # Pulls you to the ground if you're not on it
 		
+		#Sprint
+	var is_sprinting = Input.is_key_pressed(KEY_SHIFT) and is_on_floor()
+	var current_speed = SPRINT_SPEED if is_sprinting else WALK_SPEED
 		
 	var input_dir = Input.get_vector("Left", "Right", "Forward", "Backward")
 	var direction = Vector3(input_dir.x, 0, input_dir.y)
 	direction = (transform.basis * direction).normalized()
 	if direction != Vector3.ZERO:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		velocity.x = direction.x * current_speed
+		velocity.z = direction.z * current_speed
 	else:
 		velocity.x = 0
 		velocity.z = 0
