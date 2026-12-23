@@ -15,8 +15,10 @@ extends CharacterBody3D
 var t_bob = 0.0  # Timer to track where we are in the walking cycle
 var default_cam_y = 0.0 # to store the camera's starting height
 
-
 @onready var neck = $Neck # referance to the neck node
+
+#Menu
+@export var player_can_move = true
 
 # Mouse Capture
 func _ready():
@@ -26,6 +28,9 @@ func _ready():
 
 #Camera movement
 func _unhandled_input(event):
+	if player_can_move == false:
+		return
+	
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * TILT_SENSITIVITY)
 		neck.rotate_x(-event.relative.y * TILT_SENSITIVITY)
@@ -39,6 +44,9 @@ func _unhandled_input(event):
 
 #Movement
 func _physics_process(delta):
+	if player_can_move == false:
+		return
+	
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta # Pulls you to the ground if you're not on it
 		
@@ -55,16 +63,17 @@ func _physics_process(delta):
 	else:
 		velocity.x = 0
 		velocity.z = 0
-		
-		
-	#Interaction with raycast
+
+
+	#Interaction with raycast     (BUG - IF STOPS LOOKING AT INTERACTABLE OBJECT AND KEEPS MOVING, E KEY UI DOES NOT DISSAPEAR)
 		%TextureRect.hide()
 	if %SeeCast.is_colliding():
 		var target = %SeeCast.get_collider()
-		if target.has_method("interact"):
-			%TextureRect.show()
+		if target.has_method("interact"):  #if object has the interact funtion
+			%TextureRect.show() #show the E key UI
 			if Input.is_action_just_pressed("Interact"):
 				target.interact()
+
 	
 	#HeadBob
 	var new_y = default_cam_y # y of the cam

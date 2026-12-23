@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://fplkphay2atr" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://b0iggt14gtgwu" path="res://Scenes/inter_box.tscn" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://bndb4jbrjofc4" path="res://Scenes/station_spam_object.gd" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://cx2xgs3i0gnhm" path="res://Scenes/spam_minigame.tscn" id="4_jjvhh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,7 +20,12 @@ tonemap_mode = 2
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_h2yge"]
 albedo_color = Color(1, 0.101960786, 0.09019608, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bo1nx"]
+albedo_color = Color(1, 1, 0, 1)
+
 [node name="Main" type="Node3D" unique_id=1705025946]
+
+[node name="Spam_minigame" parent="." unique_id=917998586 instance=ExtResource("4_jjvhh")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1199988919]
 environment = SubResource("Environment_h2yge")
@@ -154,3 +161,11 @@ transform = Transform3D(1, 0, 0, 0, 1.5520511, 0, 0, 0, 1, 0, 2.5690095, 0)
 
 [node name="InterBox" parent="." unique_id=1617204577 instance=ExtResource("2_bo1nx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2070127, 2.0371997, -4.6516232)
+
+[node name="Station_Spam_object" type="CSGBox3D" parent="." unique_id=2012281917 node_paths=PackedStringArray("player", "minigame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.367771, 2.0935202, -4.6770864)
+use_collision = true
+material = SubResource("StandardMaterial3D_bo1nx")
+script = ExtResource("3_8gbba")
+player = NodePath("../Player")
+minigame = NodePath("../Spam_minigame")

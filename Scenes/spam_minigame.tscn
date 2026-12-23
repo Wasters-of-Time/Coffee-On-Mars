@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://cx2xgs3i0gnhm"]
+
+[ext_resource type="Script" uid="uid://djnlh3bc554ws" path="res://Scripts/Minigames/spam_minigame.gd" id="1_uhxr2"]
+[ext_resource type="Texture2D" uid="uid://nit5ouuk5buo" path="res://UI/spacebarkey.png" id="2_dhpta"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_kckuw"]
+diffuse_texture = ExtResource("2_dhpta")
+
+[sub_resource type="LabelSettings" id="LabelSettings_uhxr2"]
+font_size = 50
+shadow_size = 12
+shadow_color = Color(0.07058824, 0.07058824, 0.07058824, 1)
+
+[sub_resource type="Animation" id="Animation_dhpta"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spacebarkey:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_uhxr2"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spacebarkey:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.46618086, 0.4661808, 0.4661808, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dhpta"]
+_data = {
+&"RESET": SubResource("Animation_dhpta"),
+&"idle": SubResource("Animation_uhxr2")
+}
+
+[node name="Spam_minigame" type="Control" unique_id=917998586]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uhxr2")
+key_presses = 10
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1907398540]
+layout_mode = 0
+offset_left = 547.0
+offset_top = 257.0
+offset_right = 587.0
+offset_bottom = 297.0
+
+[node name="Spacebarkey" type="TextureRect" parent="." unique_id=458767718]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -970.00006
+offset_top = -354.00003
+offset_right = 950.0
+offset_bottom = 332.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.2, 0.2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = SubResource("CanvasTexture_kckuw")
+
+[node name="Label" type="Label" parent="." unique_id=826045389]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -67.0
+offset_top = 76.0
+offset_right = 67.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "0/100"
+label_settings = SubResource("LabelSettings_uhxr2")
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=5605369]
+libraries/ = SubResource("AnimationLibrary_dhpta")
