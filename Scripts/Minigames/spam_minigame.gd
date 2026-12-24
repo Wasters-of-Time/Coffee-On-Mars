@@ -1,8 +1,12 @@
 extends Control
 
 
-func _ready(): #hides minigame at start of game so it doesnt open when its not supposed to
-	hide()
+func _ready(): 
+	hide() #hides minigame at start of game so it doesnt open when its not supposed to
+	
+	spacebar_icon.scale = Vector2(0.2, 0.2) #resting spacebar scale
+	base_scale = spacebar_icon.scale
+
 
 #Tells us that the minigame is finished when the requiremnets are met.
 signal minigame_finished
@@ -12,6 +16,10 @@ signal minigame_finished
 
 var current_presses: int = 0 #Hpw many presses that have been pressed so far
 var mg_is_active: bool = false  #Says the minigame is off right now - so you can turn it on later and cant press it outside of the minigame
+
+#tween
+var press_tween: Tween
+var base_scale: Vector2
 
 #saves a shortcut to the (THING) so it can be adjusted by other things later
 @onready var number_counter: Label = $Label
@@ -39,9 +47,18 @@ func _input(event):
 	if event.keycode == KEY_SPACE: 
 		current_presses += 1 #tells code to add 1 to counter
 		number_counter.text = str(current_presses) + "/" + str(key_presses) #displays 1 is being added to counter
+		_play_press_anim()
+
 	
 		if current_presses >= key_presses: #if the current presses match the goal presses
 			mg_is_active = false
 			anim_player.play("RESET") #stops idle animation
 			hide()
 			minigame_finished.emit()
+
+func _play_press_anim() -> void:
+	if press_tween and press_tween.is_valid():
+		press_tween.kill()
+	press_tween = create_tween()
+	press_tween.tween_property(spacebar_icon, "scale", base_scale * 0.85, 0.05)
+	press_tween.tween_property(spacebar_icon, "scale", base_scale, 0.08)
