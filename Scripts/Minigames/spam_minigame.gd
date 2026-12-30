@@ -12,7 +12,7 @@ func _ready():
 signal minigame_finished
 
 #export puts the variable into the inspector so I dont have to adjust inside of the code
-@export var key_presses: int = 100    #stores required amount of presses
+@export var key_presses: int = 10    #stores required amount of presses
 
 var current_presses: int = 0 #Hpw many presses that have been pressed so far
 var mg_is_active: bool = false  #Says the minigame is off right now - so you can turn it on later and cant press it outside of the minigame
@@ -57,8 +57,8 @@ func _input(event):
 			minigame_finished.emit()
 
 func _play_press_anim() -> void:
-	if press_tween and press_tween.is_valid():
-		press_tween.kill()
-	press_tween = create_tween()
-	press_tween.tween_property(spacebar_icon, "scale", base_scale * 0.85, 0.05)
+	if press_tween and press_tween.is_valid(): # press_tween is null (nothing has been created yet). Checking it first prevents Godot from trying to call .is_valid() on nothing.
+		press_tween.kill() #If you mash the spacebar fast, the previous bounce hasn't finished yet. Calling .kill() cancels it immediately so two animations don't fight each other over the icon's size.
+	press_tween = create_tween() #Spawns a brand-new Tween and saves its "remote control" inside press_tween so the next press can cancel it if needed.
+	press_tween.tween_property(spacebar_icon, "scale", base_scale * 0.85, 0.05) #scales the size down and then right back up
 	press_tween.tween_property(spacebar_icon, "scale", base_scale, 0.08)

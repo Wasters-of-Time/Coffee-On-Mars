@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbuur7x6q28om"
-path="res://.godot/imported/Arrowdownkey.png-a11e57f0726875b568659750d99d2d76.ctex"
+uid="uid://baocd7s273bht"
+path="res://.godot/imported/Screenshot 2026-12-28 155250 (1).png-bcbcb8e50f9030a555f9eea35982ddcb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/Arrowdownkey.png"
-dest_files=["res://.godot/imported/Arrowdownkey.png-a11e57f0726875b568659750d99d2d76.ctex"]
+source_file="res://UI/TMP assets/Screenshot 2026-12-28 155250 (1).png"
+dest_files=["res://.godot/imported/Screenshot 2026-12-28 155250 (1).png-bcbcb8e50f9030a555f9eea35982ddcb.ctex"]
 
 [params]
 

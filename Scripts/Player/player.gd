@@ -42,8 +42,29 @@ func _unhandled_input(event):
 	# 		var itemPos = camera.global_basis.z
 	# 		ItemHandler.spawnItemObject("example_item", position - (itemPos * 2))
 
+# Runs updates before the movement guard so E clears when menus/minigames open.
+func _update_interact_prompt() -> void:
+	# Hide E immediately whenever movement/input is locked for a minigame or menu.
+	if not player_can_move:
+		%TextureRect.hide()
+		return
+
+	# Reset every tick so looking away from a station clears the prompt.
+	%TextureRect.hide()
+	if %SeeCast.is_colliding():
+		var target = %SeeCast.get_collider()
+		# Null guard prevents errors if a collider was freed between physics ticks.
+		if target != null and target.has_method("interact"):
+			%TextureRect.show()
+			if Input.is_action_just_pressed("Interact"):
+				target.interact()
+				# Re-check lock right after interacting so opening a minigame hides E on the same frame.
+				if not player_can_move:
+					%TextureRect.hide()
+
 #Movement
 func _physics_process(delta):
+	_update_interact_prompt()
 	if player_can_move == false:
 		return
 	
@@ -66,13 +87,7 @@ func _physics_process(delta):
 
 
 	#Interaction with raycast     (BUG - IF STOPS LOOKING AT INTERACTABLE OBJECT AND KEEPS MOVING, E KEY UI DOES NOT DISSAPEAR)
-		%TextureRect.hide()
-	if %SeeCast.is_colliding():
-		var target = %SeeCast.get_collider()
-		if target.has_method("interact"):  #if object has the interact funtion
-			%TextureRect.show() #show the E key UI
-			if Input.is_action_just_pressed("Interact"):
-				target.interact()
+	# Handled in _update_interact_prompt() above.
 
 	
 	#HeadBob

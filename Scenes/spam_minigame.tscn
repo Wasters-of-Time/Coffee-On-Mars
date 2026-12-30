@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cx2xgs3i0gnhm"]
 
 [ext_resource type="Script" uid="uid://djnlh3bc554ws" path="res://Scripts/Minigames/spam_minigame.gd" id="1_uhxr2"]
-[ext_resource type="Texture2D" uid="uid://nit5ouuk5buo" path="res://UI/spacebarkey.png" id="2_dhpta"]
+[ext_resource type="Texture2D" uid="uid://nit5ouuk5buo" path="res://UI/TMP assets/spacebarkey.png" id="2_dhpta"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_kckuw"]
 diffuse_texture = ExtResource("2_dhpta")
@@ -57,14 +57,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uhxr2")
-key_presses = 10
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1907398540]
-layout_mode = 0
-offset_left = 547.0
-offset_top = 257.0
-offset_right = 587.0
-offset_bottom = 297.0
 
 [node name="Spacebarkey" type="TextureRect" parent="." unique_id=458767718]
 layout_mode = 1

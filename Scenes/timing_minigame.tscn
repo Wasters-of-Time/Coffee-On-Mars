@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dmgj7vp4xvwj6"]
+
+[ext_resource type="Script" uid="uid://br2ds07tqhy6m" path="res://Scripts/Minigames/timing_minigame.gd" id="1_s7ubp"]
+[ext_resource type="Texture2D" uid="uid://baocd7s273bht" path="res://UI/TMP assets/Screenshot 2026-12-28 155250 (1).png" id="2_i43cf"]
+[ext_resource type="Texture2D" uid="uid://nit5ouuk5buo" path="res://UI/TMP assets/spacebarkey.png" id="2_y25i8"]
+[ext_resource type="Texture2D" uid="uid://qy314ntraxr" path="res://UI/TMP assets/icon.svg" id="3_bmsk0"]
+[ext_resource type="Texture2D" uid="uid://dgrrp8rath8dc" path="res://UI/TMP assets/EKEY.png" id="4_y25i8"]
+
+[node name="Timing minigame" type="Control" unique_id=1353699805]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s7ubp")
+required_hits = 6
+speed_ramp_per_hit = 100.0
+speed_drop_per_miss = 150.0
+
+[node name="Spacebarkey" type="TextureRect" parent="." unique_id=1877888280]
+layout_mode = 0
+offset_left = -374.0
+offset_top = -239.0
+offset_right = 1546.0
+offset_bottom = 447.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_y25i8")
+
+[node name="HitLabel" type="Label" parent="." unique_id=18787271]
+layout_mode = 0
+offset_left = 556.0
+offset_top = 318.0
+offset_right = 596.0
+offset_bottom = 341.0
+
+[node name="Ring" type="TextureRect" parent="." unique_id=762839610]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 162.0
+offset_right = 845.0
+offset_bottom = 594.0
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_i43cf")
+
+[node name="ZonePivot" type="Control" parent="." unique_id=1956089345]
+anchors_preset = 0
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 616.0
+offset_bottom = 364.0
+
+[node name="TargetZone" type="TextureRect" parent="ZonePivot" unique_id=1948871773]
+layout_mode = 0
+offset_left = -20.0
+offset_top = -157.0
+offset_right = 20.0
+offset_bottom = -117.0
+texture = ExtResource("3_bmsk0")
+expand_mode = 1
+
+[node name="NeedlePivot" type="Control" parent="." unique_id=19426033]
+anchors_preset = 0
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 616.0
+offset_bottom = 364.0
+
+[node name="Needle" type="TextureRect" parent="NeedlePivot" unique_id=1818592925]
+layout_mode = 0
+offset_left = -20.0
+offset_top = -120.0
+offset_right = -9.0
+offset_bottom = -80.0
+texture = ExtResource("4_y25i8")
+expand_mode = 1

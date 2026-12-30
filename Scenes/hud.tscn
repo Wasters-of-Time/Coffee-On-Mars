@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c0vre8h2apuwu"]
+
+[ext_resource type="Script" uid="uid://drkvfgu0kwdht" path="res://Scripts/hud.gd" id="1_e0onf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=136829486]
+script = ExtResource("1_e0onf")
+
+[node name="GoalLabel" type="Label" parent="." unique_id=1934074601]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "0/3"

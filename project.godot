@@ -13,7 +13,7 @@ config_version=5
 config/name="Coffee on Mars"
 run/main_scene="uid://d16f4n6w5jvo5"
 config/features=PackedStringArray("4.6", "GL Compatibility")
-config/icon="res://UI/icon.svg"
+config/icon="res://UI/TMP assets/icon.svg"
 
 [autoload]
 

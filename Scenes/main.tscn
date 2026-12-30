@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://d16f4n6w5jvo5"]
 
 [ext_resource type="PackedScene" uid="uid://fplkphay2atr" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://og5ot5o8gt5u" path="res://Scripts/main.gd" id="1_kry3j"]
+[ext_resource type="PackedScene" uid="uid://c0vre8h2apuwu" path="res://Scenes/hud.tscn" id="2_21xkr"]
 [ext_resource type="PackedScene" uid="uid://b0iggt14gtgwu" path="res://Scenes/inter_box.tscn" id="2_bo1nx"]
-[ext_resource type="Script" uid="uid://bndb4jbrjofc4" path="res://Scenes/station_spam_object.gd" id="3_8gbba"]
+[ext_resource type="Script" uid="uid://bndb4jbrjofc4" path="res://Scripts/Minigames/station_spam_object.gd" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://dmgj7vp4xvwj6" path="res://Scenes/timing_minigame.tscn" id="4_344ge"]
 [ext_resource type="PackedScene" uid="uid://cx2xgs3i0gnhm" path="res://Scenes/spam_minigame.tscn" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://dl5i5uht4j46y" path="res://Scripts/Minigames/station_timing_object.gd" id="8_ynf5e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -20,9 +24,21 @@ tonemap_mode = 2
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bo1nx"]
 albedo_color = Color(1, 1, 0, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hptm8"]
+albedo_color = Color(0.29411766, 1, 0.36078432, 1)
+
 [node name="Main" type="Node3D" unique_id=1705025946]
+script = ExtResource("1_kry3j")
+
+[node name="HUD" parent="." unique_id=136829486 instance=ExtResource("2_21xkr")]
 
 [node name="Spam_minigame" parent="." unique_id=917998586 instance=ExtResource("4_jjvhh")]
+
+[node name="Timing_minigame" parent="." unique_id=1353699805 instance=ExtResource("4_344ge")]
+offset_right = -1152.0
+offset_bottom = -648.0
+required_hits = 3
+hit_tolerance_deg = 20.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1199988919]
 environment = SubResource("Environment_h2yge")
@@ -56,3 +72,11 @@ minigame = NodePath("../Spam_minigame")
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1502176915]
 use_collision = true
 size = Vector3(20, 0.1, 20)
+
+[node name="Station_Timing_Object" type="CSGBox3D" parent="." unique_id=353279566 node_paths=PackedStringArray("player", "minigame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5111728, 2.0812495, -4.684912)
+use_collision = true
+material = SubResource("StandardMaterial3D_hptm8")
+script = ExtResource("8_ynf5e")
+player = NodePath("../Player")
+minigame = NodePath("../Timing_minigame")
