@@ -5,7 +5,7 @@ extends Node3D
 @onready var hud = $HUD
 
 var completed_goals: int = 0
-const TOTAL_GOALS: int = 3
+const TOTAL_GOALS: int = 2
 
 var spam_done: bool = false
 var timing_done: bool = false # Guard flag so replaying Station 2 won't double-count.

@@ -4,7 +4,7 @@ extends Control
 signal minigame_finished
 
 # stuff in the inspector
-@export var required_hits: int = 3           # How many successful hits win this minigame.
+@export var required_hits: int = 3           # How many hits win this minigame.
 @export var speed_deg_per_sec: float = 180.0 # How fast the needle orbits (degrees/sec).
 @export var hit_tolerance_deg: float = 22.0  # Forgiveness window (+/- degrees) on a hit.
 
@@ -26,10 +26,10 @@ signal minigame_finished
 
 # difficulty / reversal tuning
 @export var reverse_on_hit: bool = true
-@export var speed_ramp_per_hit: float = 25.0     # How much speed increases on a hit.
-@export var speed_drop_per_miss: float = 20.0    # How much speed drops on a miss.
-@export var min_speed_deg_per_sec: float = 90.0  # Floor so misses can't stall the needle.
-@export var max_speed_deg_per_sec: float = 420.0 # Ceiling so ramping stays fair.
+@export var speed_ramp_per_hit: float = 25.0     # How much speed increases on a hit
+@export var speed_drop_per_miss: float = 20.0    # How much speed drops on a miss
+@export var min_speed_deg_per_sec: float = 90.0  # minimum speed the needle can be
+@export var max_speed_deg_per_sec: float = 420.0 # max speed the needle can be
 
 # active informatio/status of minigame
 var current_hits: int = 0   # Tracks progress toward required_hits.
@@ -37,7 +37,7 @@ var is_active: bool = false # Guards _process and _input while hidden/inactive.
 var direction: int = 1      # 1 = clockwise, -1 = counter-clockwise.
 var _base_speed_cache: float = 180.0 # Preserves starting speed across replays.
 
-# spacebar tween state (mirrors spam_minigame.gd)
+# spacebar tween state (similar to spam mg)
 var press_tween: Tween
 var base_scale: Vector2 = Vector2.ONE
 
@@ -49,7 +49,7 @@ func _ready() -> void:
 	hide() # Keep hidden until active
 	_update_hit_label() # Shows the 0/3
 
-func _apply_art_assets() -> void:
+func _apply_art_assets() -> void: #doesnt kill the game if it cant find an asset
 	if ring_texture != null and ring_rect != null:
 		ring_rect.texture = ring_texture
 	if target_zone_texture != null and target_zone_rect != null:

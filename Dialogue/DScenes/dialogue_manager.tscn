@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://1ax4m2fix8wc"]
+
+[ext_resource type="Script" uid="uid://bedwebx5n8r25" path="res://Dialogue/DScripts/dialogue_manager.gd" id="1_qc2xm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7lrle"]
+font_size = 32
+
+[node name="DialogueManager" type="CanvasLayer" unique_id=90713002]
+process_mode = 3
+script = ExtResource("1_qc2xm")
+
+[node name="DialogueBox" type="Control" parent="." unique_id=1601687632]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="DialogueBox" unique_id=1235023846]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.42352942)
+
+[node name="DialogueText" type="Label" parent="DialogueBox" unique_id=80887832]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "This is the dialogue text."
+label_settings = SubResource("LabelSettings_7lrle")
+autowrap_mode = 3
